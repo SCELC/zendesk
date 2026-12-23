@@ -1,0 +1,38 @@
+[project]
+name = "zendesk"
+version = "0.1.0"
+description = "CLI agent for the Zendesk API"
+authors = [
+    { name = "phette23", email = "phette23@gmail.com" }
+]
+license = "Unlicense"
+license-files = ["license.txt"]
+readme = "readme.md"
+requires-python = ">=3.12"
+dependencies = [
+    "click>=8.5.1",
+    "httpx>=0.28.1",
+    "pydantic>=2.11.0",
+]
+
+[project.scripts]
+zd = "zendesk.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.ruff.lint]
+# Bugbear, Pyflakes, import sorting, syntax upgrades, security, simplicity
+select = ["A", "B", "F", "I", "UP", "S", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+# Allow `assert` statements in test files
+"test/**/*.py" = ["S"]
+"**/test*.py" = ["S"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
