@@ -1,0 +1,4 @@
+[env]
+_.file = [".env"]
+[tools]
+python = "3.15"
